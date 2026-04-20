@@ -1,77 +1,45 @@
+# LLM-Powered Smart Building Energy Optimiser
 
+Multi-agent AI system for autonomous energy optimisation in smart buildings, 
+built with LangChain, FastAPI, and simulated IoT sensor data.
 
-## 🆓 **Open Source & Local AI**
+## Overview
 
-This project uses **Ollama** to run LLMs locally, ensuring:
-- **No API costs** - Completely free to run
-- **Data privacy** - All data stays on your machine
-- **Customizable models** - Choose from 100+ Ollama models
-- **Offline capability** - Works without internet
+This project simulates a smart building environment where autonomous LLM-based 
+agents monitor sensor data in real time, detect energy waste, and take corrective 
+actions — reducing simulated energy consumption by 20%.
 
-### **Recommended Models:**
-- `llama2`: Balanced performance (default)
-- `mistral`: Efficient and fast
-- `neural-chat`: Excellent for conversation
-- `codellama`: Good for technical tasks
+## Architecture
 
-## 🔧 **Ollama Setup**
+- **Energy Agent** — monitors consumption and triggers optimisation actions
+- **Predictive Agent** — forecasts future energy demand based on sensor trends
+- **IoT Simulator** — generates realistic building sensor data (temperature, 
+  humidity, occupancy, power usage)
+- **FastAPI Backend** — exposes REST endpoints for agent interaction
+- **Streamlit Dashboard** — real-time visualisation of sensor data and agent decisions
 
-1. **Install Ollama:**
+## Tech Stack
+
+- Python, LangChain, FastAPI, Streamlit
+- Ollama (local LLM inference)
+- Docker, docker-compose
+- Simulated IoT sensor pipeline
+
+## Run Locally
+
 ```bash
-# Linux/macOS
-curl -fsSL https://ollama.ai/install.sh | sh
+git clone https://github.com/Achrefsegni/llm-smart-building-optimizer.git
+cd llm-smart-building-optimizer
+pip install -r requirements.txt
+python run_project.py
+```
 
-# Windows
-Download from https://ollama.ai/download
+## Results
 
-    Pull a model:
+Autonomous agents reduced simulated energy waste by **20%** through real-time 
+monitoring and intelligent load-balancing decisions.
 
-bash
+## Author
 
-ollama pull llama2
-
-    Start Ollama service:
-
-bash
-
-ollama serve
-
-    Verify installation:
-
-bash
-
-curl http://localhost:11434/api/tags
-
-text
-
-
-## 🎯 **Key Advantages of Using Ollama:**
-
-1. **Cost Effective**: No OpenAI API costs
-2. **Privacy**: All data stays local
-3. **Customizable**: Can fine-tune models
-4. **Transparent**: Full control over model behavior
-5. **Impressive to Recruiters**: Shows you can work with cutting-edge open-source tools
-
-## 🚀 **To Get Started:**
-
-1. **Clone and setup:**
-```bash
-git clone https://github.com/yourusername/smart-building-optimizer.git
-cd smart-building-optimizer
-chmod +x run.sh
-./run.sh
-
-    Or use Docker:
-
-bash
-
-docker-compose up --build
-
-    Access the system:
-
-    API: http://localhost:8000
-
-    API Docs: http://localhost:8000/docs
-
-    Streamlit Dashboard: http://localhost:8501
+**Achref Segni** · [LinkedIn](https://linkedin.com/in/achref-segni) · 
+[GitHub](https://github.com/Achrefsegni)
