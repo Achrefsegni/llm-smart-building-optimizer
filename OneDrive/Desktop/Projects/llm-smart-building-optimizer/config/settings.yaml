@@ -1,0 +1,60 @@
+# Smart Building Optimizer Configuration
+
+simulation:
+  num_sensors: 25
+  update_interval: 60  # seconds
+  building_type: "office"
+  floors: 10
+  total_area: 15000  # square meters
+  
+ollama:
+  base_url: "http://localhost:11434"
+  default_model: "llama2"
+  fallback_models:
+    - "mistral"
+    - "neural-chat"
+  request_timeout: 30
+  
+agents:
+  energy:
+    model: "llama2"
+    temperature: 0.1
+    max_tokens: 512
+  predictive:
+    model: "llama2"
+    confidence_threshold: 0.7
+  reporting:
+    model: "llama2"
+    report_format: "markdown"
+  
+optimization:
+  target_temperature: 22  # °C
+  min_temperature: 18
+  max_temperature: 26
+  occupancy_threshold_low: 0.3
+  occupancy_threshold_high: 0.7
+  daylight_threshold: 0.5
+  
+energy:
+  cost_per_kwh: 0.15  # USD
+  peak_hours:
+    start: 14
+    end: 18
+  savings_target: 20  # percentage
+  
+database:
+  enabled: false
+  type: "sqlite"
+  path: "data/energy.db"
+  
+logging:
+  level: "INFO"
+  file: "logs/optimizer.log"
+  max_size_mb: 10
+  backup_count: 5
+  
+api:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8000
+  debug: false

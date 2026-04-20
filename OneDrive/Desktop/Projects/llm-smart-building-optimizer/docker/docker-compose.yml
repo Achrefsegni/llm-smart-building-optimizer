@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - building-network
+
+  optimizer-api:
+    build: .
+    container_name: building-optimizer
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=llama2
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    depends_on:
+      - ollama
+    networks:
+      - building-network
+    command: >
+      sh -c "sleep 10 && 
+             ollama pull llama2 && 
+             uvicorn src.api.fastapi_app:app --host 0.0.0.0 --port 8000"
+
+  dashboard:
+    build: .
+    container_name: optimizer-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - .:/app
+    depends_on:
+      - optimizer-api
+    networks:
+      - building-network
+    command: streamlit run dashboard/app.py
+
+networks:
+  building-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
