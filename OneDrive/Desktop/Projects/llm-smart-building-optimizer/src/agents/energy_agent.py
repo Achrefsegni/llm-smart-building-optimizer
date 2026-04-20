@@ -3,6 +3,13 @@ from langchain_core.prompts import PromptTemplate
 from typing import Dict, Any
 import logging
 from src.utils.llm_setup import OllamaLLM
+from src.utils.rag_engine import EnergyRAG
+
+rag = EnergyRAG()
+
+# Before making a decision, retrieve relevant knowledge
+context = rag.retrieve(f"energy rule for temperature {current_temp} occupancy {occupancy}")
+# Pass context into your agent prompt
 
 logger = logging.getLogger(__name__)
 
